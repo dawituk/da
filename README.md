@@ -1,4 +1,4 @@
-# dawit.co.uk: Astro site for Cloudflare Pages
+# dawit.co.uk: Astro site on Cloudflare
 
 Three static pages plus a 404. Brand colours come from the logo: blue `#1324bf` (buttons, links, badges, always with white text) and green `#00cc92` (decorative accents only, as it is too light for text), with navy ink `#0b1036`, with Inter Display and JetBrains Mono self-hosted in `public/fonts`. Colours, the fluid type scale and spacing are all tokens at the top of `src/styles/global.css`.
 
@@ -33,24 +33,23 @@ npm run build      # outputs to dist/
 
 Requires Node 22.23.4+ (Node 24 recommended; `.nvmrc` pins 24). Run `nvm use` first: your shell default is Node 17, which cannot build Astro 7.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare (Workers static assets)
 
-**Option A: Git integration (recommended)**
-1. Push this folder to a GitHub or GitLab repo.
-2. In Cloudflare, go to Workers & Pages → Create → Pages → Connect to Git.
-3. Use the **Astro** framework preset: build command `npm run build`, output directory `dist`.
-4. Add the environment variable `NODE_VERSION = 24`.
-5. After the first deploy, add `dawit.co.uk` under Custom domains.
+The site deploys as a Cloudflare Worker named `da` that serves the prebuilt `dist/` folder. `wrangler.jsonc` defines it: static assets only, no adapter and no bindings. Without that file, `wrangler deploy` auto-configures the project on every deploy (installs `@astrojs/cloudflare`, adds Images and KV bindings, builds twice), which made deploys take 7+ minutes.
 
-**Option B: Direct upload**
+**Git integration (current setup):** the Worker is connected to github.com/dawituk/da. Build command `npm run build`, deploy command `npx wrangler deploy`. Pushing to `main` deploys.
+
+**From your machine:**
 ```bash
 npx wrangler login
-npm run deploy     # builds, then runs: wrangler pages deploy dist --project-name=dawit-co-uk
+npm run deploy     # astro build && wrangler deploy
 ```
+
+`_headers` and `_redirects` in `public/` are applied by Workers static assets. Add `dawit.co.uk` under the Worker's Settings → Domains & Routes.
 
 ## How URLs are kept identical
 
-`astro.config.mjs` uses `build.format: 'file'` and `trailingSlash: 'never'`. The build produces `wordpress-developer.html`, which Cloudflare Pages serves at `/wordpress-developer`, the same URL as the current site. Requests to `/wordpress-developer/` are redirected to the URL without the slash. Canonical tags and the sitemap use URLs without a trailing slash.
+`astro.config.mjs` uses `build.format: 'file'` and `trailingSlash: 'never'`. The build produces `wordpress-developer.html`, which Cloudflare serves at `/wordpress-developer` (`html_handling: drop-trailing-slash` in `wrangler.jsonc`), the same URL as the current site. Requests to `/wordpress-developer/` are redirected to the URL without the slash. Canonical tags and the sitemap use URLs without a trailing slash.
 
 ## SEO built in
 
