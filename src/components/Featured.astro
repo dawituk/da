@@ -1,0 +1,24 @@
+---
+// Split section: brand card left, large heading right.
+import { bookingHref } from '../data/site.js';
+interface Props { cardTitle: string; cardText: string; tag?: string; heading: string; text: string; button: string }
+const { cardTitle, cardText, tag = 'h2', heading, text, button } = Astro.props;
+const Tag = tag as any;
+---
+<section class="featured px">
+  <div class="cols10">
+    <div class="featured__grid">
+      <div class="featured__card halftone">
+        <div class="featured__texts">
+          <p class="card-title ruled">{cardTitle}</p>
+          <p class="card-text">{cardText}</p>
+        </div>
+      </div>
+      <div>
+        <Tag class="featured__title ruled">{heading}</Tag>
+        <p class="lead-grey" set:html={text} />
+        <a class="btn" href={bookingHref()}>{button}</a>
+      </div>
+    </div>
+  </div>
+</section>

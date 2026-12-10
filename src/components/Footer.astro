@@ -1,0 +1,28 @@
+---
+import Logo from './Logo.astro';
+import { site, services } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wide px">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo class="footer__logo" width={140} />
+        <p class="footer__tag">Web developer in {site.city}. Bespoke websites, web apps and WordPress for businesses across the UK.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <p class="footer__head">Services</p>
+        <ul>
+          {services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+        </ul>
+        <p class="footer__head">Contact</p>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          {site.linkedin && <li><a href={site.linkedin} rel="me noopener">LinkedIn</a></li>}
+          {site.github && <li><a href={site.github} rel="me noopener">GitHub</a></li>}
+        </ul>
+      </nav>
+    </div>
+    <p class="footer__meta">© {year} Dawit · Web developer · {site.city}, United Kingdom</p>
+  </div>
+</footer>

@@ -1,0 +1,21 @@
+---
+// Page hero: design-tool grid, big centred H1, collaborator cursors.
+import Icon from './Icon.astro';
+interface Props { h1: string; cta: string; href?: string; labels?: string[]; class?: string }
+const { h1, cta, href = '#contact', labels = ['Designer', 'Developer', 'Client'], class: cls = '' } = Astro.props;
+---
+<section class={`svc-hero ${cls}`}>
+  <div class="svc-hero__inner">
+    <div class="svc-hero__grid cells" aria-hidden="true"></div>
+    <div class="svc-hero__content">
+      <h1 class="svc-hero__title">{h1}</h1>
+      <a class="btn svc-hero__btn" href={href}>{cta}</a>
+    </div>
+    {labels.slice(0, 3).map((l, i) => (
+      <div class={`cursor cursor--${i + 1} float`} style={`--fx:${[14, -18, 22][i]}px;--fy:${[10, 12, -8][i]}px;--fd:${[6, 7.5, 9][i]}s`} aria-hidden="true">
+        <Icon name="cursor" />
+        <span class="cursor__tag">{l}</span>
+      </div>
+    ))}
+  </div>
+</section>

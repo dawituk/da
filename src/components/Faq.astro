@@ -1,0 +1,21 @@
+---
+// FAQ accordion. Native <details>, so it works without JavaScript.
+interface Props { heading: string; items: [string, string][]; openCount?: number }
+const { heading, items, openCount = 3 } = Astro.props;
+---
+<section class="faqs px" aria-labelledby="faq-title">
+  <div class="cols10">
+    <h2 class="label" id="faq-title">{heading}</h2>
+    <div class="faqs__list">
+      {items.map(([q, a], i) => (
+        <details class="faq dash-top dash-bottom" open={i < openCount}>
+          <summary>
+            <h3 class="faq__q">{q}</h3>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq__a"><p set:html={a} /></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

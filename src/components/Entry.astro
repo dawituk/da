@@ -1,0 +1,60 @@
+---
+// Long-form body: a 688px reading column with headings, lists and quotes.
+// Stat cards, the numbered process and the deliverables checklist render inside it.
+interface Stat { big: string; small?: boolean; text: string }
+interface Step { title: string; text: string; quote?: string }
+interface Props {
+  prose: string;
+  stats?: Stat[];
+  process?: { tag?: string; stepTag?: string; heading: string; intro?: string; steps: Step[] };
+  deliverables?: { heading: string; intro?: string; items: string[] };
+  proseAfter?: string;
+}
+const { prose, stats = [], process, deliverables, proseAfter } = Astro.props;
+const PTag = (process?.tag || 'h2') as any;
+const STag = (process?.stepTag || 'h3') as any;
+---
+<div class="entry px">
+  <Fragment set:html={prose} />
+
+  {stats.length > 0 && (
+    <div class="stats">
+      <div class="stats__grid">
+        {stats.map((s, i) => (
+          <div class="stat halftone reveal" style={`--d:${i * 0.12}s`}>
+            <div class="stat__texts">
+              {s.small ? <p class="stat__title">{s.big}</p> : <p class="stat__big">{s.big}</p>}
+              <p class="stat__text" set:html={s.text} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {process && (
+    <>
+      <PTag id="process">{process.heading}</PTag>
+      {process.intro && <p>{process.intro}</p>}
+      <div class="steps">
+        {process.steps.map((s, i) => (
+          <div class="step-item">
+            <STag class="step"><span class="step__n">{i + 1}.</span> {s.title}</STag>
+            <p set:html={s.text} />
+            {s.quote && <blockquote><p set:html={s.quote} /></blockquote>}
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+
+  {deliverables && (
+    <>
+      <h2>{deliverables.heading}</h2>
+      {deliverables.intro && <p>{deliverables.intro}</p>}
+      <ul class="checklist">{deliverables.items.map((d) => <li>{d}</li>)}</ul>
+    </>
+  )}
+
+  {proseAfter && <Fragment set:html={proseAfter} />}
+</div>

@@ -1,0 +1,11 @@
+---
+// Flat two-colour logo, inlined so it renders with no extra request.
+// The wordmark uses currentColor (brand blue, or white on dark); the chevron's lower arm uses --logo-accent.
+import logo from '../data/logo.json';
+interface Props { class?: string; width?: number }
+const { class: cls = '', width = 120 } = Astro.props;
+---
+<svg class={`logo-svg ${cls}`} viewBox="62 318 796 200" width={width} height={Math.round(width * 200 / 796)} aria-hidden="true" focusable="false">
+  <path fill="currentColor" d={logo.blue} />
+  <path fill="var(--logo-accent, #00cc92)" stroke="var(--logo-accent, #00cc92)" stroke-width="1.6" stroke-linejoin="round" d={logo.green} />
+</svg>

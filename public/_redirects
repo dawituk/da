@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects
+# Old page folded into the WordPress developer page (keeps its link equity).
+# Note: Cloudflare Pages already redirects /page/ to /page for .html files,
+# so no trailing-slash rules are needed.
+/web-development-process  /wordpress-developer  301

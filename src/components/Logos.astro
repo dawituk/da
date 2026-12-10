@@ -1,0 +1,17 @@
+---
+// Continuously scrolling strip of names. The list is duplicated
+// so the CSS marquee loops without a gap; the copy is hidden from screen readers.
+import { techLogos } from '../data/site.js';
+interface Props { flush?: boolean }
+const { flush = false } = Astro.props;
+---
+<div class={`logos${flush ? ' logos--flush' : ''}`}>
+  <p class="visually-hidden">Tools I work with: {techLogos.join(', ')}.</p>
+  <div class="logos__track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <ul class="logos__list">
+        {techLogos.map((t) => <li class="logos__item">{t}</li>)}
+      </ul>
+    ))}
+  </div>
+</div>

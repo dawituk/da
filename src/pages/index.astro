@@ -1,0 +1,142 @@
+---
+// Home page: the same long-form structure as the service pages (hero,
+// featured split, entry, FAQ), plus the service grid, the dark "Brief to
+// launch" block, the team block and the details block.
+import Base from '../layouts/Base.astro';
+import ServiceHero from '../components/ServiceHero.astro';
+import Featured from '../components/Featured.astro';
+import Entry from '../components/Entry.astro';
+import Faq from '../components/Faq.astro';
+import MoreServices from '../components/MoreServices.astro';
+import Icon from '../components/Icon.astro';
+import Bubble from '../components/Bubble.astro';
+import Laptop from '../components/Laptop.astro';
+import Logos from '../components/Logos.astro';
+import { home as h } from '../data/home.js';
+import { site, bookingHref } from '../data/site.js';
+import { business, service, faq } from '../lib/schema.js';
+
+const schema = [
+  business(),
+  service(h),
+  faq(h.faq.items),
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: `${site.url}/`, inLanguage: 'en-GB', publisher: { '@id': `${site.url}/#business` } },
+];
+
+// Positions for the floating tiles in the team block: desktop (x, y) and mobile (mx, my).
+const toolPos = [
+  { x: '9.4%', y: '160px', mx: '4%', my: '40px' },
+  { x: '37.6%', y: '72px', mx: '40%', my: '10px' },
+  { x: '72%', y: '162px', mx: '76%', my: '60px' },
+  { x: '17.4%', y: '480px', mx: '8%', my: '430px' },
+  { x: '34.6%', y: '560px', mx: '58%', my: '470px' },
+  { x: '85.5%', y: '470px', mx: '80%', my: '400px' },
+];
+const bubblePos = [
+  { x: '22.4%', y: '188px', mx: '28%', my: '400px' },
+  { x: '50.5%', y: '130px', mx: '10%', my: '480px' },
+  { x: '81.7%', y: '100px', mx: '60%', my: '0px' },
+  { x: '58%', y: '580px', mx: '50%', my: '560px' },
+];
+const pos = (p: { x: string; y: string; mx: string; my: string }) => `--x:${p.x};--y:${p.y};--mx:${p.mx};--my:${p.my}`;
+---
+<Base title={h.title} description={h.description} path={h.path} schema={schema}>
+  <ServiceHero h1={h.hero.h1} cta={h.hero.cta} labels={h.hero.labels} />
+  <Featured {...h.featured} />
+
+  <!-- Service grid -->
+  <section class="home-services px" aria-labelledby="services-title">
+    <div class="cols10">
+      <h2 class="label" id="services-title">{h.servicesHeading}</h2>
+      <ul class="home-services__grid">
+        {h.services.map((s, i) => {
+          const Tag = s.href ? 'a' : 'div';
+          return (
+            <li class="reveal" style={`--d:${(i % 3) * 0.08}s`}>
+              <Tag class={`svc-card${s.href ? ' svc-card--link' : ''}`} href={s.href}>
+                <h3 class="svc-card__title">{s.title}</h3>
+                <p class="svc-card__text">{s.text}</p>
+                <div class="svc-card__foot">
+                  <p class="svc-card__tags">{s.tags.join(' · ')}</p>
+                  {s.href && <span class="pill svc-card__cta">View service</span>}
+                </div>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <Entry prose={h.prose} stats={h.stats} process={h.process} deliverables={h.deliverables} proseAfter={h.proseAfter} />
+
+  <!-- Dark-mode block: the page turns dark while this is in view -->
+  <section class="zero px" data-dark-trigger aria-labelledby="zero-title">
+    <div class="cols10 zero__wrap">
+      <div class="zero__card">
+        <div class="zero__content">
+          <div class="zero__title-wrap">
+            <div class="select-box" aria-hidden="true"><span class="select-box__border"></span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h2 class="zero__title" id="zero-title">{h.zero.heading}</h2>
+          </div>
+          <div class="zero__paras">
+            <p class="zero__lead">{h.zero.lead}</p>
+            <p class="zero__text">{h.zero.text}</p>
+          </div>
+          <div class="zero__btn"><a class="btn" href={bookingHref()}>{h.zero.button}</a></div>
+        </div>
+        <Laptop />
+      </div>
+      <p class="zero__caption">{h.zero.caption}</p>
+    </div>
+  </section>
+
+  <!-- Team block -->
+  <section class="team" aria-labelledby="team-title">
+    <div class="team__inner">
+      <div class="team__grid cells" aria-hidden="true"></div>
+      {h.team.tools.map((t, i) => (
+        <div class="tool pos float" style={`${pos(toolPos[i])};--fd:${7 + i}s;--fdl:-${i}s`} aria-hidden="true">
+          <div class="tool__card"><Icon name={t.icon} /></div>
+          <span class="tool__label">{t.label.map((l) => <>{l}<br /></>)}</span>
+        </div>
+      ))}
+      {h.team.bubbles.map((b, i) => (
+        <Bubble from={b.from} when={b.when} text={b.text} class={`pos float team-b${i + 1}`} style={`${pos(bubblePos[i])};--fd:${8 + i}s;--fdl:-${i * 2}s`} />
+      ))}
+      <div class="team__content">
+        <h2 class="team__title" id="team-title">
+          {h.team.heading} <span class="hl"><span class="hl__caret hl__caret--start" aria-hidden="true"></span>{h.team.highlight}<span class="hl__caret hl__caret--end" aria-hidden="true"></span></span>
+        </h2>
+        <a class="btn" href={h.team.href}>{h.team.button}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Details block -->
+  <section class="details" aria-labelledby="details-title">
+    <div class="cols10 px details__grid">
+      <div>
+        <h2 class="big-title ruled big-title--ruled-wide" id="details-title">{h.details.heading[0]} {h.details.heading[1]}</h2>
+        <p class="lead-grey">{h.details.text}</p>
+        <div class="btn-row">
+          <a class="btn" href="#contact">{h.details.button}</a>
+        </div>
+      </div>
+      <div class="details__art" aria-hidden="true">
+        <div class="shot shot--1 float" style="--fd:9s"><ol><li>Sites</li><li>Shops</li><li>Apps</li><li>Portals</li><li>Headless</li></ol></div>
+        <div class="shot shot--3 float" style="--fd:10s;--fdl:-3s"></div>
+        <div class="shot shot--2 float" style="--fx:0px;--fy:-10px;--fd:8s;--fdl:-1s"><span>Aa</span></div>
+        <div class="app app--a float" style="--fd:6s"><Icon name="astro" /></div>
+        <div class="app app--b float" style="--fd:7s;--fdl:-2s"><Icon name="figma" /></div>
+        {h.details.bubbles.map((b, i) => (
+          <Bubble when={b.when} text={b.text} class={`float bubble--${i ? 'b' : 'a'}`} style={`--fd:${8 + i * 2}s`} />
+        ))}
+      </div>
+    </div>
+    <Logos />
+  </section>
+
+  <Faq {...h.faq} />
+  <MoreServices current={h.path} />
+</Base>

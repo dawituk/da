@@ -1,0 +1,25 @@
+---
+// Shared template for every service landing page.
+// Section order: hero, featured split, logo strip, entry, FAQs, dark CTA, more services.
+import Base from '../layouts/Base.astro';
+import ServiceHero from './ServiceHero.astro';
+import Featured from './Featured.astro';
+import Logos from './Logos.astro';
+import Entry from './Entry.astro';
+import Faq from './Faq.astro';
+import Screen from './Screen.astro';
+import MoreServices from './MoreServices.astro';
+import { business, service, faq, breadcrumbs } from '../lib/schema.js';
+
+const { page: p } = Astro.props;
+const schema = [business(), service(p), faq(p.faq.items), breadcrumbs(p.hero.h1, p.path)];
+---
+<Base title={p.title} description={p.description} path={p.path} schema={schema}>
+  <ServiceHero h1={p.hero.h1} cta={p.hero.cta} labels={p.hero.labels} />
+  <Featured {...p.featured} />
+  <Logos flush />
+  <Entry prose={p.prose} stats={p.stats} process={p.process} deliverables={p.deliverables} proseAfter={p.proseAfter} />
+  <Faq {...p.faq} />
+  <Screen {...p.dark} />
+  <MoreServices current={p.path} />
+</Base>
