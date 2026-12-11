@@ -28,6 +28,13 @@
     const status = form.querySelector('.form__status');
     const button = form.querySelector('button[type="submit"]');
     const email = form.dataset.email;
+    const opened = Date.now();
+    // Spam checks: the hidden honeypot box, a form sent within 4 seconds of the page
+    // loading, or a message stuffed with links. Bots get a fake "success" so they don't retry.
+    const looksLikeSpam = () =>
+      form.elements.botcheck.checked ||
+      Date.now() - opened < 4000 ||
+      (form.elements.message.value.match(/https?:\/\/|www\./gi) || []).length > 3;
     const fail = (msg) => {
       status.dataset.state = 'error';
       status.textContent = msg || `Sorry, your message didn’t send. Please email ${email}.`;
@@ -36,6 +43,7 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.elements.access_key.value) return fail(`The form isn’t set up yet. Please email ${email}.`);
+      if (looksLikeSpam()) { location.href = '/thank-you'; return; }
       button.disabled = true;
       status.dataset.state = '';
       status.textContent = 'Sending…';

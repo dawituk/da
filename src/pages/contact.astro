@@ -53,22 +53,22 @@ const schema = [
         <div class="form__row">
           <div class="field">
             <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required />
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" />
           </div>
           <div class="field">
             <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required />
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150" />
           </div>
         </div>
 
         <div class="form__row">
           <div class="field">
             <label for="f-phone">Phone <span>(optional)</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" />
           </div>
           <div class="field">
             <label for="f-site">Current website <span>(optional)</span></label>
-            <input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" />
+            <input id="f-site" name="website" type="text" maxlength="200" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" />
           </div>
         </div>
 
@@ -91,7 +91,7 @@ const schema = [
 
         <div class="field">
           <label for="f-message">About your project</label>
-          <textarea id="f-message" name="message" rows="6" required placeholder="What the site is for, what you have now, any deadlines…"></textarea>
+          <textarea id="f-message" name="message" rows="6" required minlength="20" maxlength="5000" placeholder="What the site is for, what you have now, any deadlines…"></textarea>
         </div>
 
         <div class="form__submit">
