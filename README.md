@@ -6,7 +6,7 @@ Three static pages plus a 404. Brand colours come from the logo: blue `#1324bf` 
 |---|---|---|
 | `/` | web developer / web development London | hire web developer, web development services, website development (services), bespoke / custom web development, bespoke website development, SEO website development |
 | `/wordpress-developer` | WordPress developer London | wordpress developer london, freelance wordpress developer london, london wordpress development. **Existing H1/H2/H3 keyword headings kept exactly.** |
-| `/wordpress-support-services` | WordPress support UK / London | wordpress support uk, wordpress support london, wordpress support services, wordpress help uk. **Existing H1/H2/H4 headings kept.** |
+| `/wordpress-support-services` | WordPress support UK / London | wordpress support uk, wordpress support london, wordpress support services, wordpress help uk. **Existing H1/H2 headings kept; process steps are now H3 (were H4) for a valid heading order.** |
 
 `/web-development-process` now 301s to `/wordpress-developer` (see `public/_redirects`).
 

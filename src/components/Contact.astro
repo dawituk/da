@@ -3,7 +3,7 @@
 import Icon from './Icon.astro';
 import { site } from '../data/site.js';
 
-const primary = site.calendar || `mailto:${site.email}`;
+const primary = site.calendar || '/contact';
 
 // Two Search Console-style series for the decorative chart (deterministic).
 const series = (seed: number, base: number, amp: number, rise: number) => {

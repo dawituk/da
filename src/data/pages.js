@@ -43,7 +43,7 @@ export const pages = {
 <li><strong>Community and forum platforms</strong>.</li>
 <li><strong>Website redesigns and replatforming</strong> from Wix, Squarespace or older WordPress builds.</li>
 </ul>
-<h5>If you’re after one of the above, or something that doesn’t fit neatly on the list, <a href="#contact">get in touch</a>.</h5>
+<p class="callout">If you’re after one of the above, or something that doesn’t fit neatly on the list, <a href="/contact">get in touch</a>.</p>
 <h3>What custom WordPress development means here</h3>
 <p>“Custom” gets used loosely. When I say it, I mean:</p>
 <ul>
@@ -55,7 +55,7 @@ export const pages = {
 <li>Hand-written HTML, CSS and JavaScript without heavy frameworks.</li>
 <li>Code that another developer could pick up and understand.</li>
 </ul>
-<p>I stay close to WordPress core and its coding standards. It keeps the site easy to update, cheaper to maintain and far less likely to break when a new version of WordPress comes out.</p>
+<p>I stay close to WordPress core and its coding standards. It keeps the site easy to update, cheaper to maintain and far less likely to break when a new version of WordPress comes out. Not sure WordPress is right for you? See my wider <a href="/web-design-london">web design</a> service.</p>
 <h3>New builds, redesigns and migrations</h3>
 <p>Some clients come to me with nothing but a domain name. Others have a WordPress site that has grown slow and fragile after years of plugins, or they’re moving from another platform entirely. Before suggesting anything, I look at what you have, what’s worth keeping and where your traffic comes from, so your rankings don’t drop when the new site goes live.</p>
 <h3>Who I work with</h3>
@@ -111,7 +111,7 @@ export const pages = {
         },
         {
           title: 'Additional WordPress services',
-          text: 'Site migrations, WooCommerce stores, custom plugins, API integrations with CRMs and booking tools, accessibility fixes and performance audits for existing sites. <a href="#contact">Get in touch</a> if you need something specific.',
+          text: 'Site migrations, WooCommerce stores, custom plugins, API integrations with CRMs and booking tools, accessibility fixes and performance audits for existing sites. <a href="/contact">Get in touch</a> if you need something specific.',
         },
       ],
     },
@@ -159,7 +159,7 @@ export const pages = {
     faq: {
       heading: 'WordPress developer FAQs',
       items: [
-        ['How much does a WordPress developer in London cost?', 'It depends on scope. A small brochure site costs far less than a WooCommerce store with custom integrations. After a short call I’ll send a fixed quote broken down by stage, so you know exactly what you’re paying for before any work starts. The first conversation is free.'],
+        ['How much does a WordPress developer in London cost?', 'It depends on scope. A small brochure site costs far less than a WooCommerce store with custom integrations. After a short call I’ll send a fixed quote broken down by stage, so you know exactly what you’re paying for before any work starts. As a guide, a brochure site costs £2,500 - £4,500, a custom build £4,500 - £8,000 and a WooCommerce shop £4,500 - £12,000. See <a href="#pricing">guide prices</a>. The first conversation is free.'],
         ['How long does it take to build a WordPress website?', 'A straightforward business site usually takes four to six weeks once the scope is agreed. Larger builds with custom functionality, e-commerce or migrations take longer. Content is often the biggest factor, so I’ll tell you early on what I need from you and when.'],
         ['Do you use Elementor, Divi or other page builders?', 'No. Page builders add a lot of code to every page, which slows sites down and makes them harder to maintain. I build with the Gutenberg block editor and custom blocks, which gives your team flexible editing without the extra weight.'],
         ['Will I be able to update the site myself?', 'Yes. The admin area is set up around your content, with clear labels and only the options you need. You’ll get a training session and written notes, and most clients are publishing pages on their own within a day.'],
@@ -237,12 +237,12 @@ export const pages = {
     ],
     process: {
       tag: 'h2',
-      stepTag: 'h4',
+      stepTag: 'h3',
       heading: 'Website maintenance services',
       intro:
         'Every support plan covers the essentials below. Larger plans add more development time each month for changes, new pages and improvements.',
       steps: [
-        { title: 'Hosting management', text: 'Hosting set-up and moves, domain and email configuration, server upkeep and migrations to better hosting when your current provider is holding you back. I’ll recommend UK hosting that suits your traffic and budget.' },
+        { title: 'Hosting management', text: 'Hosting set-up and moves (including Cloudflare and AWS), domain and email configuration, server upkeep and migrations to better hosting when your current provider is holding you back. I’ll recommend UK hosting that suits your traffic and budget.' },
         { title: 'Website security', text: 'Malware scanning, firewall set-up, login protection, security audits and SSL so data travels encrypted. If something does get through, clean-up is covered by your plan, and I’ll explain what happened in plain English.' },
         { title: 'Speed optimisation', text: 'Faster load times through image compression, script tuning, caching and CDN configuration. I check Core Web Vitals regularly, because a slow site loses both visitors and rankings, and Google measures speed on real phones.' },
         { title: 'WordPress updates', text: 'Core, plugin and theme updates applied to a staging copy first, then pushed live once I’ve checked nothing has broken. Theme customisations are protected so updates never overwrite them, and anything that can’t be updated safely is flagged with a recommended fix.' },
@@ -281,7 +281,7 @@ export const pages = {
     faq: {
       heading: 'WordPress support FAQs',
       items: [
-        ['How much do your WordPress support plans cost?', 'Plans are priced monthly, based on the size of the site and how much development time you need. A simple brochure site costs less to look after than a busy WooCommerce shop. Get in touch and I’ll recommend the right level after a quick look at your site.'],
+        ['How much do your WordPress support plans cost?', 'Plans are priced monthly, based on the size of the site and how much development time you need. A simple brochure site costs less to look after than a busy WooCommerce shop. Plans run from £60 to £250 a month, with one-off fixes from £95. See <a href="#pricing">plan prices</a>, or get in touch and I’ll recommend the right level after a quick look at your site.'],
         ['Can you fix my website today?', 'If your site is down or hacked, contact me straight away. Support clients get priority, and I take on emergency work for new clients whenever I can. I’ll always tell you honestly how quickly I can start.'],
         ['Do you support sites you didn’t build?', 'Yes. Most of my support clients came to me with an existing site. I do a health check first so we both know what we’re dealing with before agreeing anything. If the site needs urgent work, I’ll tell you what it is and what it costs before starting.'],
         ['What happens if my site gets hacked?', 'I take the site offline if needed, remove the malware, close the hole it came through and change every credential. Where it’s quicker, I restore from a clean backup. Then I harden the site to stop it happening again.'],
@@ -298,6 +298,133 @@ export const pages = {
       heading: 'Hire me for WordPress support',
       text: 'Get an experienced WordPress developer looking after your site every month. Fewer surprises, faster pages and someone to call when you need help.',
       button: 'Get WordPress help',
+    },
+  },
+
+  /* ------------------------------------------------------------------ */
+  'web-design-london': {
+    path: '/web-design-london',
+    title: 'Web Design London | Freelance Web Designer for Small Businesses',
+    description:
+      'Freelance web designer in London. Bespoke, fast websites designed around your customers and built on the right platform, from WordPress to Shopify. Fixed quotes.',
+    serviceName: 'Web design',
+    hero: {
+      h1: 'Web design in London',
+      cta: 'Start your website',
+      labels: ['Designer', 'Developer', 'Client'],
+    },
+    featured: {
+      cardTitle: 'Websites designed to win work, not just to look good',
+      cardText:
+        'A good-looking site that nobody contacts you through is an expensive brochure. I design every page around what your visitors need to know and what you want them to do next.',
+      tag: 'h2',
+      heading: 'A freelance web designer who also builds the site',
+      text:
+        'I’m Dawit, a freelance web designer in London. I design and build websites for small businesses, start-ups and charities, and <strong>I write the code myself</strong>, so the site you approve in the design is the site that goes live. No agency layers, no hand-offs, and one person who knows your project inside out.',
+      button: 'Book a call',
+    },
+    prose: `
+<h2>Bespoke web design for London businesses</h2>
+<p>Most people looking for a web designer aren’t really after a website. They want more enquiries, more bookings, fewer phone calls asking the same questions, or simply a site they’re not embarrassed to send people to. Good web design starts there, with the job the site has to do, and works back to the pages, words and pictures that will do it.</p>
+<p>I work with businesses across London, from sole traders and consultancies to shops, clinics and growing teams. Every site is designed from scratch for the business it belongs to. No templates, no recycled layouts and nothing that looks like a competitor’s site with a different logo.</p>
+<h3>What’s included in a web design project</h3>
+<ul>
+<li>A discovery session on your business, customers and competitors.</li>
+<li>A sitemap and page plan built around what people actually search for.</li>
+<li>Help shaping your copy, or close work with your copywriter.</li>
+<li>Wireframes for the key pages before any visual design.</li>
+<li>Bespoke visual design for mobile and desktop.</li>
+<li>Development on the platform that suits you best.</li>
+<li>On-page SEO, analytics and accessibility checks built in.</li>
+<li>Training so you can update the site yourself.</li>
+</ul>
+<h3>The right platform for the job</h3>
+<p>I don’t push one platform on everyone. Most business sites I build run on <a href="/wordpress-developer">WordPress</a>, because it’s flexible and easy for your team to edit. Shops that want an all-in-one system may be better on Shopify, while WooCommerce suits retailers who want full control of their store. For small marketing sites that rarely change, a static site built with a modern framework can be faster and cheaper to run. You’ll get a straight recommendation, with the reasons behind it, before we start.</p>
+<h3>Website redesigns</h3>
+<p>If you already have a website that’s slow, dated or not bringing in work, a redesign often makes more sense than starting from nothing. I look at your analytics and search data first, so we know which pages earn their keep. Those pages and their URLs are protected while everything around them gets rethought. The aim is a better site without losing the search traffic you’ve already built up.</p>
+<h3>Who I work with</h3>
+<p>Small businesses that need a professional site without paying agency prices. Professional services firms whose website no longer reflects the quality of their work. Start-ups that need a credible launch site quickly. Charities and membership organisations that need something their own staff can keep up to date.</p>
+`,
+    stats: [
+      {
+        big: 'Design + build',
+        small: true,
+        text: 'The same person designs and develops your site, so nothing gets lost between the mock-up and the finished pages, and decisions get made quickly.',
+      },
+      {
+        big: 'Fixed quotes',
+        small: true,
+        text: 'You get a fixed price broken down by stage before any work starts. No hourly meter running in the background and no surprise invoices.',
+      },
+    ],
+    process: {
+      tag: 'h2',
+      stepTag: 'h3',
+      heading: 'How I design a website',
+      intro:
+        'Every project follows the same clear stages. You see the work at each one and approve it before we move on, so the finished site is never a surprise.',
+      steps: [
+        { title: 'Discovery', text: 'We talk about your business, your customers and what the website needs to achieve. I look at your competitors and at sites you like, and we agree how success will be measured.' },
+        { title: 'Structure and content plan', text: 'I map out the pages, what goes on each one and how visitors move between them. Keyword research shapes this stage, so the site is built to be found rather than optimised as an afterthought.' },
+        { title: 'Wireframes', text: 'Simple layouts for the key pages that focus on content and hierarchy. They’re quick to change, which makes this the cheapest stage at which to get things right.' },
+        {
+          title: 'Visual design',
+          text: 'Full designs for phone and desktop in Figma, using your brand or a refreshed version of it. You get a clickable prototype to try on your own phone before anything is built.',
+          quote:
+            '<strong>Most of your visitors will see the mobile version first.</strong> That’s why every layout starts at the small screen and is then scaled up, rather than squeezing a desktop design down to fit.',
+        },
+        { title: 'Development', text: 'I build the approved design on the chosen platform with lightweight code, so pages load quickly and pass Core Web Vitals.' },
+        { title: 'Content and SEO', text: 'Content goes in, images are compressed, page titles and descriptions are written, and schema markup is added so search engines understand what you do and where.' },
+        { title: 'Testing', text: 'Every page is checked on real devices and browsers. Forms are tested, accessibility is checked against WCAG 2.2 AA and loading speed is measured before launch.' },
+        { title: 'Launch and aftercare', text: 'The site goes live with redirects from any old pages, analytics and Search Console set up, and a training session for your team. Ongoing <a href="/wordpress-support-services">support</a> is available if you want it.' },
+      ],
+    },
+    deliverables: {
+      heading: 'What you get',
+      intro: 'At the end of the project you’ll have:',
+      items: [
+        'A bespoke website designed for your business',
+        'Mobile and desktop designs in Figma',
+        'A simple brand style guide for the web',
+        'A fast, responsive build on the right platform',
+        'An admin area you can update yourself',
+        'On-page SEO and schema markup',
+        'Analytics and Search Console set up',
+        'Accessibility checks to WCAG 2.2 AA',
+        'Redirects from your old site',
+        'Contact forms and key integrations',
+        'A training session and written guide',
+        'Full ownership of the design, code and content',
+      ],
+    },
+    proseAfter: `
+<h3>Design that turns visitors into enquiries</h3>
+<p>Pretty isn’t the point. Clear headlines, an obvious next step, proof that you’re good at what you do and forms that don’t ask for a life story make far more difference to results than any colour choice. I design with those details in mind on every page, and I’m happy to explain why each one is there.</p>
+<h3>Built to be found</h3>
+<p>Web design and SEO are decided together. Page structure, headings, loading speed and the way pages link to each other all affect where you appear in Google, and increasingly in AI search tools too. I build those foundations into the design, so the site gets the best possible start instead of needing fixes after launch.</p>
+<h3>Why a freelancer rather than an agency</h3>
+<p>Agencies do great work, but on a small or medium project you often pay for account managers, meetings and hand-offs between teams. With a freelance web designer you speak directly to the person doing the work. Answers come quicker, changes cost less, and the person who designed your site is still around to help long after launch.</p>
+`,
+    faq: {
+      heading: 'Web design FAQs',
+      items: [
+        ['How much does web design in London cost?', 'It depends on the number of pages, how much bespoke design is involved and what the site needs to do. A small business site costs far less than a large site with a shop or booking system. After a short call I’ll send a fixed quote broken down by stage. As a guide, small business websites cost £1,800 - £6,000. See <a href="#pricing">guide prices</a>. The first conversation is free.'],
+        ['How long does it take to design and build a website?', 'Most small business websites take six to eight weeks from the start of design to launch. Larger sites take longer. The quickest projects are always the ones where content and feedback arrive on time, so you’ll get a clear schedule at the start.'],
+        ['Do you write the content for the website?', 'I can help shape your copy and I write the page titles and descriptions for SEO. On larger sites I work alongside a copywriter, or can recommend one I trust. Good words make a bigger difference than most people expect.'],
+        ['Which platform will my website be built on?', 'Usually WordPress, because it’s flexible and easy to edit. Shopify or WooCommerce suit online shops, and a static site can be a good choice for small, fast marketing sites. I’ll recommend the best fit for your budget and for how you plan to manage the site.'],
+        ['Can I update the website myself?', 'Yes. Every site comes with an admin area set up around your content, plus a training session. Most clients are editing pages confidently on their own within a day.'],
+        ['Will my website work properly on mobile?', 'Every layout is designed mobile-first and tested on real phones and tablets. Buttons, menus and forms are sized for thumbs, not mouse pointers.'],
+        ['Do you offer website redesigns?', 'Yes, and they’re a big part of my work. I review your current site and search data first, then keep what’s working while redesigning the rest, with redirects in place so you don’t lose rankings.'],
+        ['Is SEO included in your web design?', 'On-page SEO is included in every project: page structure, headings, titles and descriptions, schema markup, fast loading and an XML sitemap. Ongoing SEO work, such as content and link building, is a separate service.'],
+        ['Do I own my website when it’s finished?', 'Yes, completely. You own the design, the code, the content and the domain. There’s no lock-in, and you’ll have every login.'],
+        ['Do you only work with London businesses?', 'I’m a web designer based in London and happy to meet in person, but I work with businesses all over the UK. Most projects run smoothly over video calls and email.'],
+      ],
+    },
+    dark: {
+      tag: 'h2',
+      heading: 'Ready for a website you’re proud of?',
+      text: 'Tell me about your business and what you want your website to do. I’ll come back with honest advice, a few ideas and a fixed quote.',
+      button: 'Start your website',
     },
   },
 

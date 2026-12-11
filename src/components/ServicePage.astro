@@ -7,6 +7,7 @@ import Featured from './Featured.astro';
 import Logos from './Logos.astro';
 import Entry from './Entry.astro';
 import Faq from './Faq.astro';
+import Pricing from './Pricing.astro';
 import Screen from './Screen.astro';
 import MoreServices from './MoreServices.astro';
 import { business, service, faq, breadcrumbs } from '../lib/schema.js';
@@ -19,6 +20,7 @@ const schema = [business(), service(p), faq(p.faq.items), breadcrumbs(p.hero.h1,
   <Featured {...p.featured} />
   <Logos flush />
   <Entry prose={p.prose} stats={p.stats} process={p.process} deliverables={p.deliverables} proseAfter={p.proseAfter} />
+  <Pricing path={p.path} />
   <Faq {...p.faq} />
   <Screen {...p.dark} />
   <MoreServices current={p.path} />

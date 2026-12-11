@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
+import { business, breadcrumbs } from '../lib/schema.js';
+
+const path = '/contact';
+const title = 'Contact a Web Developer in London | Free Quote | Dawit';
+const description = 'Tell me about your website project and get a fixed quote. Web design, WordPress, e-commerce and Core Web Vitals work in London and across the UK.';
+
+const services = ['Web design', 'WordPress development', 'E-commerce / WooCommerce', 'Astro website', 'Website speed / Core Web Vitals', 'WordPress support', 'Something else'];
+const budgets = ['Under £1,500', '£1,500 - £3,000', '£3,000 - £6,000', '£6,000 - £12,000', '£12,000+', 'Not sure yet'];
+
+const schema = [
+  business(),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact Dawit',
+    url: `${site.url}${path}`,
+    about: { '@id': `${site.url}/#business` },
+  },
+  breadcrumbs('Contact', path),
+];
+---
+<Base title={title} description={description} path={path} schema={schema} contact={false}>
+  <PageHero
+    label="Contact"
+    h1="Let’s talk about your website"
+    lead="Tell me what you need and I’ll reply within one working day with honest advice, a rough timeline and a guide price. No obligation, and the first call is free."
+  />
+
+  <section class="contact-page px" aria-label="Enquiry form">
+    <div class="cols10 contact-page__grid">
+      <form
+        class="form"
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        data-web3forms
+        data-email={site.email}
+      >
+        <input type="hidden" name="access_key" value={site.web3formsKey} />
+        <input type="hidden" name="subject" value="New enquiry from dawit.co.uk" />
+        <input type="hidden" name="from_name" value="dawit.co.uk" />
+        <input type="hidden" name="redirect" value={`${site.url}/thank-you`} />
+        <input type="checkbox" name="botcheck" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        {!site.web3formsKey && import.meta.env.DEV && (
+          <p class="draft-badge">Add your Web3Forms access key to src/data/site.js</p>
+        )}
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-phone">Phone <span>(optional)</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="f-site">Current website <span>(optional)</span></label>
+            <input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.co.uk" />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-service">What do you need?</label>
+            <select id="f-service" name="service" required>
+              <option value="" disabled selected>Choose a service</option>
+              {services.map((s) => <option>{s}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-budget">Budget</label>
+            <select id="f-budget" name="budget">
+              <option value="" selected>Choose a range</option>
+              {budgets.map((b) => <option>{b}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-message">About your project</label>
+          <textarea id="f-message" name="message" rows="6" required placeholder="What the site is for, what you have now, any deadlines…"></textarea>
+        </div>
+
+        <div class="form__submit">
+          <button class="btn" type="submit">Send enquiry</button>
+          <p class="form__privacy">I’ll only use your details to reply to your enquiry.</p>
+        </div>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="contact-aside halftone" aria-labelledby="next-title">
+        <h2 class="contact-aside__title" id="next-title">What happens next</h2>
+        <ol class="contact-aside__steps">
+          <li><strong>I reply within one working day</strong> with questions or first thoughts.</li>
+          <li><strong>A free call</strong> to talk through goals, content and budget.</li>
+          <li><strong>A fixed quote</strong> broken down by stage, so you know the cost up front.</li>
+        </ol>
+        <div class="contact-aside__direct">
+          <p>Prefer email?</p>
+          <a href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a>
+          {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+        </div>
+        <p class="contact-aside__note">Based in {site.city}, working with businesses across the UK. See <a href="/#pricing">guide prices</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>

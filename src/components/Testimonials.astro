@@ -1,0 +1,34 @@
+---
+// Testimonials block, rendered by the layout on every page (above the contact CTA).
+// Only published testimonials appear on the live site. See src/data/testimonials.js.
+import { testimonials, pageTag } from '../data/testimonials.js';
+import { showDrafts } from '../data/site.js';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const tag = pageTag[path] || 'web';
+const pool = testimonials.filter((t) => t.published || showDrafts);
+// Matching testimonials first, then the rest; at most three.
+const list = [...pool.filter((t) => t.tags.includes(tag)), ...pool.filter((t) => !t.tags.includes(tag))].slice(0, 3);
+const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+---
+{list.length > 0 && (
+  <section class="quotes px" aria-labelledby="quotes-title">
+    <div class="cols10">
+      <h2 class="label" id="quotes-title">What clients say</h2>
+      <ul class={`quotes__grid quotes__grid--${list.length}`}>
+        {list.map((t, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}>
+            <figure class="quote">
+              <blockquote><p>{t.quote}</p></blockquote>
+              <figcaption class="quote__by">
+                <span class="quote__avatar" aria-hidden="true">{initials(t.name)}</span>
+                <span><strong>{t.name}</strong><span>{t.company ? `${t.role}, ${t.company}` : t.role}</span></span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

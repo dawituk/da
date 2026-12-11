@@ -21,4 +21,32 @@
       document.body.classList.toggle('is-dark', e.isIntersecting);
     }, { rootMargin: '-35% 0px -35% 0px' }).observe(dark);
   }
+  // Contact form (Web3Forms): send with fetch and show the result inline.
+  // Without JavaScript the form posts normally and Web3Forms redirects to /thank-you.
+  const form = document.querySelector('form[data-web3forms]');
+  if (form) {
+    const status = form.querySelector('.form__status');
+    const button = form.querySelector('button[type="submit"]');
+    const email = form.dataset.email;
+    const fail = (msg) => {
+      status.dataset.state = 'error';
+      status.textContent = msg || `Sorry, your message didn’t send. Please email ${email}.`;
+      button.disabled = false;
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.elements.access_key.value) return fail(`The form isn’t set up yet. Please email ${email}.`);
+      button.disabled = true;
+      status.dataset.state = '';
+      status.textContent = 'Sending…';
+      const data = new FormData(form);
+      data.delete('redirect');
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.success) location.href = '/thank-you';
+        else fail();
+      } catch { fail(); }
+    });
+  }
 })();

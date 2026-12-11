@@ -1,0 +1,119 @@
+---
+// Case studies: one wide block per project with a CSS/SVG visual. Not linked.
+// Drafts (published: false) only render in dev. See src/data/work.js.
+import Icon from './Icon.astro';
+import { cases } from '../data/work.js';
+import { showDrafts } from '../data/site.js';
+
+const list = cases.filter((c) => c.published || showDrafts);
+const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+---
+{list.length > 0 && (
+  <section class="work px" id="work" aria-labelledby="work-title">
+    <div class="cols10">
+      <p class="label">Case studies</p>
+      <h2 class="big-title ruled" id="work-title">Recent client work</h2>
+      <p class="lead-grey">A few of the websites and web apps I’ve designed and built for clients.</p>
+
+      <div class="work__list">
+        {list.map((c, i) => (
+          <article class={`case case--${c.visual}${i % 2 ? ' case--flip' : ''} reveal`} aria-labelledby={`case-${c.id}`}>
+            <div class={`case__visual case__visual--${c.visual}`} aria-hidden="true">
+              {c.visual === 'wp' && (
+                <>
+                  <div class="mock">
+                    <div class="mock__bar"><i></i><i></i><i></i><span>{c.url}</span></div>
+                    <div class="mock__page">
+                      <div class="mock__hero"><span></span><span></span><span class="mock__btn"></span></div>
+                      <div class="mock__cards"><span></span><span></span><span></span></div>
+                      <div class="mock__lines"><span></span><span></span><span></span></div>
+                      <div class="mock__split"><span></span><div class="mock__lines"><span></span><span></span><span></span><span></span></div></div>
+                      <div class="mock__foot"></div>
+                    </div>
+                  </div>
+                  <div class="blocks">
+                    <p class="blocks__head"><Icon name="wordpress" /> Blocks</p>
+                    {c.blocks.map((b, j) => <p class={`blocks__item${j === 1 ? ' is-active' : ''}`}><span></span>{b}</p>)}
+                  </div>
+                  <div class="cursor"><Icon name="cursor" /><span class="cursor__tag">Editor</span></div>
+                </>
+              )}
+
+              {c.visual === 'food' && (
+                <>
+                  <div class="food__desk">
+                    <div class="mock__bar"><i></i><i></i><i></i></div>
+                    <div class="food__hero">
+                      <span class="food__plate"></span>
+                      <span class="food__line"></span><span class="food__line food__line--s"></span>
+                      <span class="food__btn">Menu</span>
+                    </div>
+                    <div class="food__menu"><span></span><span></span><span></span><span></span></div>
+                  </div>
+                  <div class="food__phone">
+                    <span class="food__notch"></span>
+                    <p class="food__ph-head">Find us</p>
+                    {c.branches.map((b, j) => (
+                      <p class={`food__branch${j === 0 ? ' is-active' : ''}`}><span class="food__pin"></span>{b}</p>
+                    ))}
+                    <span class="food__ph-btn">View menu</span>
+                  </div>
+                  <div class="cursor"><Icon name="cursor" /><span class="cursor__tag">Design</span></div>
+                </>
+              )}
+
+              {c.visual === 'calendar' && (
+                <div class="conv">
+                  <div class="conv__head"><span>Date converter</span><span class="conv__mode">GC → EC</span></div>
+                  <div class="conv__pair">
+                    <div class="conv__date">
+                      <span class="conv__cal">Gregorian</span>
+                      <strong>{c.example.gc[0]}</strong>
+                      <span>{c.example.gc[1]} {c.example.gc[2]}</span>
+                    </div>
+                    <span class="conv__arrow">⇄</span>
+                    <div class="conv__date conv__date--ec">
+                      <span class="conv__cal">Ethiopian</span>
+                      <strong>{c.example.ec[0]}</strong>
+                      <span>{c.example.ec[1]} {c.example.ec[2]}</span>
+                    </div>
+                  </div>
+                  <div class="conv__grid">
+                    {week.map((d) => <span class="conv__dow">{d}</span>)}
+                    {[0, 1, 2].map(() => <span></span>)}
+                    {Array.from({ length: 30 }, (_, d) => (
+                      <span class={`conv__day${d + 1 === 2 ? ' is-today' : ''}`}>{d + 1}</span>
+                    ))}
+                  </div>
+                  <div class="conv__months">{Array.from({ length: 13 }, (_, m) => <span class={m === 3 ? 'is-on' : m === 12 ? 'is-short' : ''}></span>)}</div>
+                  <p class="conv__note">Tahsas 2019 · 13 months a year</p>
+                </div>
+              )}
+            </div>
+
+            <div class="case__body">
+              {!c.published && <p class="draft-badge">Sample: replace before publishing</p>}
+              <p class="case__eyebrow">{c.eyebrow}</p>
+              <h3 class="case__title" id={`case-${c.id}`}>{c.title}</h3>
+              <p class="case__text">{c.summary}</p>
+              {c.metrics && (
+                <dl class="case__metrics">
+                  {c.metrics.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+                </dl>
+              )}
+              {c.facts && (
+                <dl class="case__facts">
+                  {c.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+              )}
+              <p class="visually-hidden">What I did:</p>
+              <ul class="case__did">
+                {c.did.map((d) => <li>{d}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

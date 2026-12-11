@@ -1,4 +1,4 @@
-import { site } from '../data/site.js';
+import { site, services } from '../data/site.js';
 
 const strip = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
@@ -15,9 +15,18 @@ export const business = () => ({
   founder: { '@type': 'Person', name: 'Dawit', jobTitle: 'Web Developer', url: `${site.url}/` },
   ...(site.phone ? { telephone: site.phone } : {}),
   ...([site.linkedin, site.github].filter(Boolean).length ? { sameAs: [site.linkedin, site.github].filter(Boolean) } : {}),
+  priceRange: '£60 - £12,000',
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country },
   areaServed: [{ '@type': 'City', name: 'London' }, { '@type': 'Country', name: 'United Kingdom' }],
-  knowsAbout: ['Web development', 'Website development', 'Web design', 'E-commerce', 'Astro', 'Vue.js', 'Cloudflare Pages', 'WordPress', 'WooCommerce', 'Core Web Vitals', 'Technical SEO'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Web design and development services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.label, url: `${site.url}${s.href === '/' ? '/' : s.href}` },
+    })),
+  },
+  knowsAbout: ['Web development', 'Website development', 'Web design', 'E-commerce', 'Astro', 'Vue.js', 'Cloudflare Pages', 'AWS', 'WordPress', 'WooCommerce', 'Core Web Vitals', 'Technical SEO'],
 });
 
 export const service = (p) => ({

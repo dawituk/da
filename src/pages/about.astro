@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
+import { business, breadcrumbs } from '../lib/schema.js';
+
+const path = '/about';
+const title = 'About Dawit | Freelance Web Developer in London';
+const description = 'Freelance web developer in London with 15+ years of experience in web design, WordPress, Astro, Vue.js, Core Web Vitals and technical SEO.';
+
+const skills = [
+  { title: 'Design and UX', icon: 'figma', items: ['Figma', 'UX and wireframes', 'Design systems', 'Mobile-first layouts', 'Accessibility (WCAG 2.2)'] },
+  { title: 'Front-end development', icon: 'astro', items: ['HTML and CSS', 'JavaScript', 'TypeScript', 'Astro', 'Vue.js', 'Responsive images'] },
+  { title: 'WordPress and CMS', icon: 'wordpress', items: ['Custom themes', 'Gutenberg blocks', 'Plugins', 'WooCommerce', 'Headless CMS'] },
+  { title: 'Back-end and integrations', icon: 'php', items: ['PHP', 'Node.js', 'REST APIs', 'Stripe payments', 'CRM and booking tools'] },
+  { title: 'Speed and SEO', icon: 'docs', items: ['Core Web Vitals', 'Lighthouse audits', 'Technical SEO', 'Schema markup', 'Search Console and analytics'] },
+  { title: 'Hosting and tooling', icon: 'cloudflare', items: ['Cloudflare', 'AWS', 'Git and GitHub', 'Automated deploys', 'Security headers', 'Backups and updates'] },
+];
+
+const principles = [
+  { title: 'You talk to the developer', text: 'No account managers or hand-offs. The person you speak to is the person building your site.' },
+  { title: 'Fixed quotes', text: 'A clear price broken down by stage before work starts, so there are no surprises.' },
+  { title: 'Fast and accessible by default', text: 'Speed, accessibility and SEO are built in from the first line of code, not bolted on later.' },
+  { title: 'Help after launch', text: 'Training, documentation and optional support plans, so your site keeps working for you.' },
+];
+
+const code = `<b>const</b> dawit = {
+  role: <i>'Web developer'</i>,
+  based: <i>'${site.city}, UK'</i>,
+  since: <u>${site.since}</u>,
+  stack: [<i>'WordPress'</i>, <i>'Astro'</i>, <i>'Vue'</i>],
+  cares: [<i>'speed'</i>, <i>'SEO'</i>, <i>'a11y'</i>],
+};`;
+
+const schema = [
+  business(),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About Dawit',
+    url: `${site.url}${path}`,
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Dawit',
+      jobTitle: 'Web Developer',
+      url: `${site.url}/`,
+      worksFor: { '@id': `${site.url}/#business` },
+      address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country },
+      knowsAbout: skills.flatMap((s) => s.items),
+      ...([site.linkedin, site.github].filter(Boolean).length ? { sameAs: [site.linkedin, site.github].filter(Boolean) } : {}),
+    },
+  },
+  breadcrumbs('About', path),
+];
+---
+<Base title={title} description={description} path={path} schema={schema}>
+  <section class="page-hero about-hero px">
+    <div class="page-hero__grid cells" aria-hidden="true"></div>
+    <div class="cols10 about-hero__grid">
+      <div class="page-hero__inner">
+        <p class="label">About</p>
+        <h1 class="page-hero__title">Hi, I’m Dawit. A web developer in London.</h1>
+        <p class="lead-grey page-hero__lead">I’ve been designing and building websites for <strong>more than fifteen years</strong>. I work directly with small businesses and agencies across the UK on fast, accessible websites that are easy to run and built to rank.</p>
+        <a class="btn" href="/contact">Start a project</a>
+      </div>
+
+      <div class="about-art" aria-hidden="true">
+        <div class="about-art__dots dots"></div>
+        <div class="about-art__mark float" style="--fd:9s"><img src="/brand/mark.svg" alt="" width="196" height="204" /></div>
+        <div class="about-art__code panel--chrome float" style="--fx:-3px;--fy:6px;--fd:10s;--fdl:-2s"><pre set:html={code} /></div>
+        <div class="about-art__since float" style="--fd:8s;--fdl:-3s"><span>Since</span><strong>{site.since}</strong></div>
+        <div class="app about-art__app about-art__app--1 float" style="--fd:6s"><Icon name="wordpress" /></div>
+        <div class="app about-art__app about-art__app--2 float" style="--fd:7s;--fdl:-1s"><Icon name="astro" /></div>
+        <div class="app about-art__app about-art__app--3 float" style="--fd:8s;--fdl:-2s"><Icon name="vue" /></div>
+        <div class="app about-art__app about-art__app--4 float" style="--fd:6.5s;--fdl:-3s"><Icon name="figma" /></div>
+        <div class="cursor about-art__cursor float" style="--fx:18px;--fy:12px;--fd:9s"><Icon name="cursor" /><span class="cursor__tag">Dawit</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-stats px" aria-label="At a glance">
+    <ul class="cols10 about-stats__list">
+      <li><strong>15+</strong><span>Years building websites</span></li>
+      <li><strong>100</strong><span>Lighthouse score on this site, mobile</span></li>
+      <li><strong>1</strong><span>Person to deal with, start to finish</span></li>
+      <li><strong>UK</strong><span>Clients across London and the UK</span></li>
+    </ul>
+  </section>
+
+  <section class="skills px" aria-labelledby="skills-title">
+    <div class="cols10">
+      <p class="label">Skills</p>
+      <h2 class="big-title ruled" id="skills-title">What I work with</h2>
+      <p class="lead-grey">Design, development, speed and hosting under one roof, so nothing gets lost between specialists.</p>
+      <ul class="skills__grid">
+        {skills.map((s, i) => (
+          <li class="reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <div class="skill">
+              <span class="skill__icon" aria-hidden="true"><Icon name={s.icon} /></span>
+              <h3 class="skill__title">{s.title}</h3>
+              <ul class="skill__chips">{s.items.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="principles px" aria-labelledby="principles-title">
+    <div class="cols10">
+      <h2 class="label" id="principles-title">How I work</h2>
+      <ol class="principles__list">
+        {principles.map((p) => (
+          <li class="dash-top">
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="principles__more">See my <a href="/web-design-london">web design</a>, <a href="/wordpress-developer">WordPress development</a> and <a href="/wordpress-support-services">WordPress support</a> services, or <a href="/contact">get in touch</a>.</p>
+    </div>
+  </section>
+</Base>

@@ -7,11 +7,11 @@ export const home = {
   path: '/',
   title: 'Web Developer London | Bespoke Web Development Services | Dawit',
   description:
-    'Freelance web developer in London offering bespoke website development, web design, e-commerce, Astro and Vue web apps, and SEO-friendly sites with excellent Core Web Vitals.',
+    'Freelance web developer in London. Bespoke website development services: fast, SEO-friendly websites, e-commerce and web apps with fixed quotes. Hire direct.',
   serviceName: 'Web development',
 
   hero: {
-    h1: 'Bespoke web development in London',
+    h1: 'Web developer in London',
     cta: 'Hire a web developer',
     labels: ['Designer', 'Developer', 'Client'],
   },
@@ -28,90 +28,46 @@ export const home = {
   },
 
   // Service grid. Cards with an href link to their landing page.
-  servicesHeading: 'Web development services',
+  servicesHeading: 'Web design and development services',
   services: [
     {
+      title: 'Web design',
+      text: 'Bespoke, mobile-first websites designed around your customers and your brand, with clear layouts that turn visitors into enquiries, built on the platform that suits you.',
+      tags: ['Figma', 'UX', 'Design systems'],
+      href: '/web-design-london',
+    },
+    {
       title: 'WordPress development',
-      text: 'Custom WordPress themes and plugins, Gutenberg blocks and WooCommerce, without page builders.',
-      tags: ['WordPress', 'Gutenberg', 'ACF'],
+      text: 'Custom WordPress themes, blocks, plugins and admin areas, plus headless CMS and payment integrations. No page builders, so your site stays fast and easy to edit.',
+      tags: ['WordPress', 'Headless CMS', 'APIs'],
       href: '/wordpress-developer',
     },
     {
       title: 'WordPress support and maintenance',
-      text: 'Updates, backups, security and speed, plus quick help when something breaks.',
+      text: 'Monthly core, theme and plugin updates, daily backups, security monitoring and speed checks, plus fast, friendly help whenever something on your site breaks.',
       tags: ['Updates', 'Security', 'Backups'],
       href: '/wordpress-support-services',
     },
     {
-      title: 'Bespoke website development',
-      text: 'Custom websites designed and coded around your content, goals and brand. Built from scratch, never a bought theme.',
-      tags: ['HTML', 'CSS', 'JavaScript'],
-    },
-    {
-      title: 'Web design',
-      text: 'Clear, accessible interfaces designed in Figma, prototyped early and tested with real content before a line of code is written.',
-      tags: ['Figma', 'UX', 'Design systems'],
-    },
-    {
       title: 'E-commerce website development',
-      text: 'Online shops that load quickly, take payments smoothly and stay simple to run as your catalogue grows.',
+      text: 'WooCommerce online shops with quick product pages, a smooth checkout and Stripe or PayPal payments, set up so orders, stock and shipping stay simple as you grow.',
       tags: ['WooCommerce', 'Stripe', 'Headless'],
     },
     {
-      title: 'Astro websites',
-      text: 'Static-first sites that ship almost no JavaScript. Ideal for marketing sites, documentation and content-heavy pages.',
-      tags: ['Astro', 'Markdown', 'Islands'],
+      title: 'Astro websites and Vue.js web apps',
+      text: 'Static-first Astro websites and fast Vue.js apps for portals, dashboards and tools, hosted on Cloudflare or AWS, often for little or nothing a month.',
+      tags: ['Astro', 'Vue', 'Cloudflare', 'AWS'],
     },
     {
-      title: 'Cloudflare Pages and edge hosting',
-      text: 'Global hosting on Cloudflare’s network, with preview deploys, redirects, security headers and serverless functions.',
-      tags: ['Pages', 'Workers', 'CDN'],
-    },
-    {
-      title: 'Vue.js web apps',
-      text: 'Dashboards, portals and interactive tools built as fast single page apps, with a clean API behind them.',
-      tags: ['Vue', 'TypeScript', 'Vite'],
-    },
-    {
-      title: 'Backend and admin UI',
-      text: 'Admin areas, dashboards and content editing screens your team will actually enjoy using, backed by solid APIs.',
-      tags: ['Node.js', 'PHP', 'REST'],
-    },
-    {
-      title: 'Website speed and performance optimisation',
-      text: 'Slow pages fixed at the source: images, fonts, scripts, caching and hosting, measured before and after.',
-      tags: ['Caching', 'Images', 'Fonts'],
-    },
-    {
-      title: 'Core Web Vitals',
-      text: 'LCP, INP and CLS audits with a prioritised fix list, so your pages pass Google’s field data on real phones.',
+      title: 'Website speed and Core Web Vitals',
+      text: 'A full speed audit, then images, scripts, fonts, caching and hosting tuned until your key pages load fast and pass Google’s Core Web Vitals: LCP, INP and CLS.',
       tags: ['LCP', 'INP', 'CLS'],
-    },
-    {
-      title: 'SEO website development',
-      text: 'Technical SEO built in from day one: semantic markup, structured data, clean URLs and redirects that protect rankings.',
-      tags: ['Schema', 'Sitemaps', 'Redirects'],
-    },
-    {
-      title: 'Headless CMS and integrations',
-      text: 'Content managed in WordPress or another headless CMS and delivered to any front end. CRM, booking and payment integrations too.',
-      tags: ['APIs', 'CMS', 'Webhooks'],
-    },
-    {
-      title: 'AI features and automation',
-      text: 'Practical AI on your site: smart search, content assistants and chat that answer from your own data, built with care.',
-      tags: ['LLM APIs', 'Search', 'Automation'],
-    },
-    {
-      title: 'Accessibility audits',
-      text: 'WCAG 2.2 reviews and fixes for keyboard, screen reader and colour contrast issues, so everyone can use your site.',
-      tags: ['WCAG 2.2', 'ARIA', 'Testing'],
     },
   ],
 
   prose: `
 <h2>Web development services for UK businesses</h2>
-<p>Most businesses don’t need more website. They need a better one: a site that loads instantly, explains clearly what you do, ranks for the searches your customers make and is easy for your team to update. That’s what my web development services are built around, for clients in London and right across the UK.</p>
+<p>Most businesses don’t need more website. They need a better one: a site that loads instantly, explains clearly what you do, ranks for the searches your customers make and is easy for your team to update. That’s what my web development and website development services are built around, for clients in London and right across the UK.</p>
 <p>I don’t sell packages. Each project starts with what the site has to achieve and who it’s for. The technology follows from that. Sometimes it’s WordPress, sometimes it’s a static Astro site on Cloudflare Pages, and sometimes it’s a Vue web app with a custom backend.</p>
 <h3>What bespoke web development means here</h3>
 <ul>
@@ -126,6 +82,7 @@ export const home = {
 <p>SEO website development starts long before launch. I plan the page structure around real search data, write clean markup with structured data, keep URLs tidy and map every redirect when replacing an old site. Combined with fast hosting and strong Core Web Vitals, it gives your content the best possible chance to rank.</p>
 <h3>Custom web development, from sites to apps</h3>
 <p>Not every project is a website. I also build customer portals, booking tools, internal dashboards and admin interfaces, usually with Vue.js on the front end and a Node.js or PHP API behind it. If you have a spreadsheet or a manual process that’s holding the business back, it can probably be turned into a simple web app.</p>
+<p>I also add practical AI features, such as smart site search or an assistant that answers from your own content, and run WCAG 2.2 accessibility audits on existing sites with a clear, prioritised list of fixes.</p>
 `,
 
   stats: [
@@ -196,16 +153,16 @@ export const home = {
   proseAfter: `
 <h3>Technologies I work with</h3>
 <ul class="tags">
-<li>HTML5</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Astro</li><li>Vue.js</li><li>Vite</li><li>Node.js</li><li>PHP</li><li>WordPress</li><li>WooCommerce</li><li>Headless CMS</li><li>REST APIs</li><li>MySQL</li><li>Cloudflare Pages</li><li>Cloudflare Workers</li><li>Stripe</li><li>Figma</li><li>Git</li>
+<li>HTML5</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Astro</li><li>Vue.js</li><li>Vite</li><li>Node.js</li><li>PHP</li><li>WordPress</li><li>WooCommerce</li><li>Headless CMS</li><li>REST APIs</li><li>MySQL</li><li>Cloudflare Pages</li><li>AWS</li><li>Cloudflare Workers</li><li>Stripe</li><li>Figma</li><li>Git</li>
 </ul>
 <h3>Web development in London and across the UK</h3>
-<p>I’m based in London and happy to meet in person, but most projects run smoothly over video calls and a shared project board. I work with businesses all over the UK and Europe, and with agencies that need a reliable developer to build their designs. If you’re looking to hire a web developer who cares about the details, <a href="#contact">get in touch</a>.</p>
+<p>I’m based in London and happy to meet in person, but most projects run smoothly over video calls and a shared project board. I work with businesses all over the UK and Europe, and with agencies that need a reliable developer to build their designs. If you’re looking to hire a web developer who cares about the details, <a href="/contact">get in touch</a>.</p>
 `,
 
   faq: {
     heading: 'Web development FAQs',
     items: [
-      ['How much does website development cost?', 'It depends on scope. A small business website costs far less than an e-commerce shop or a custom web app. After a short call I’ll send a fixed quote broken down by stage, so you know exactly what you’re paying for before work starts. The first conversation is free.'],
+      ['How much does website development cost?', 'It depends on scope. A small business website costs far less than an e-commerce shop or a custom web app. After a short call I’ll send a fixed quote broken down by stage, so you know exactly what you’re paying for before work starts. As a guide, small business websites start from about £1,800, WordPress builds from £2,500 and online shops from £4,500. See <a href="#pricing">guide prices</a>. The first conversation is free.'],
       ['How long does it take to build a website?', 'A typical business website takes four to six weeks once the scope is agreed. Web apps and larger builds with integrations take longer. Content is often the biggest factor, so I’ll tell you early on what I need from you and when.'],
       ['Should my site use WordPress, Astro or something else?', 'If your team publishes often and wants a familiar editor, <a href="/wordpress-developer">WordPress</a> is usually the right choice. If speed, security and low running costs matter most, a static Astro site on Cloudflare Pages is hard to beat. I’ll recommend the simplest option that fits.'],
       ['Why hire a freelance web developer rather than an agency?', 'You work directly with the person building your site. That means quicker answers, fewer hand-offs and lower overheads. For larger projects I bring in trusted specialists, but you always have one point of contact.'],

@@ -2,7 +2,7 @@
 // Dark CTA panel with laptop.
 import Laptop from './Laptop.astro';
 interface Props { tag?: string; heading: string; text: string; button: string; href?: string }
-const { tag = 'h2', heading, text, button, href = '#contact' } = Astro.props;
+const { tag = 'h2', heading, text, button, href = '/contact' } = Astro.props;
 const Tag = tag as any;
 ---
 <section class="screen px">

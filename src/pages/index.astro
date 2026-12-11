@@ -12,6 +12,8 @@ import Icon from '../components/Icon.astro';
 import Bubble from '../components/Bubble.astro';
 import Laptop from '../components/Laptop.astro';
 import Logos from '../components/Logos.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import Pricing from '../components/Pricing.astro';
 import { home as h } from '../data/home.js';
 import { site, bookingHref } from '../data/site.js';
 import { business, service, faq } from '../lib/schema.js';
@@ -54,11 +56,16 @@ const pos = (p: { x: string; y: string; mx: string; my: string }) => `--x:${p.x}
           return (
             <li class="reveal" style={`--d:${(i % 3) * 0.08}s`}>
               <Tag class={`svc-card${s.href ? ' svc-card--link' : ''}`} href={s.href}>
+                {s.href && (
+                  <span class="svc-card__arrow">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" /></svg>
+                    <span class="visually-hidden">View service:</span>
+                  </span>
+                )}
                 <h3 class="svc-card__title">{s.title}</h3>
                 <p class="svc-card__text">{s.text}</p>
                 <div class="svc-card__foot">
                   <p class="svc-card__tags">{s.tags.join(' · ')}</p>
-                  {s.href && <span class="pill svc-card__cta">View service</span>}
                 </div>
               </Tag>
             </li>
@@ -120,7 +127,7 @@ const pos = (p: { x: string; y: string; mx: string; my: string }) => `--x:${p.x}
         <h2 class="big-title ruled big-title--ruled-wide" id="details-title">{h.details.heading[0]} {h.details.heading[1]}</h2>
         <p class="lead-grey">{h.details.text}</p>
         <div class="btn-row">
-          <a class="btn" href="#contact">{h.details.button}</a>
+          <a class="btn" href="/contact">{h.details.button}</a>
         </div>
       </div>
       <div class="details__art" aria-hidden="true">
@@ -137,6 +144,8 @@ const pos = (p: { x: string; y: string; mx: string; my: string }) => `--x:${p.x}
     <Logos />
   </section>
 
+  <CaseStudies />
+  <Pricing path={h.path} />
   <Faq {...h.faq} />
   <MoreServices current={h.path} />
 </Base>

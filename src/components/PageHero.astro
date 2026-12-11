@@ -1,0 +1,14 @@
+---
+// Simple left-aligned hero for the About and Contact pages.
+interface Props { label: string; h1: string; lead?: string }
+const { label, h1, lead } = Astro.props;
+---
+<section class="page-hero px">
+  <div class="page-hero__grid cells" aria-hidden="true"></div>
+  <div class="cols10 page-hero__inner">
+    <p class="label">{label}</p>
+    <h1 class="page-hero__title">{h1}</h1>
+    {lead && <p class="lead-grey page-hero__lead" set:html={lead} />}
+    <slot />
+  </div>
+</section>

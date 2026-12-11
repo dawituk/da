@@ -2,7 +2,7 @@
 // Page hero: design-tool grid, big centred H1, collaborator cursors.
 import Icon from './Icon.astro';
 interface Props { h1: string; cta: string; href?: string; labels?: string[]; class?: string }
-const { h1, cta, href = '#contact', labels = ['Designer', 'Developer', 'Client'], class: cls = '' } = Astro.props;
+const { h1, cta, href = '/contact', labels = ['Designer', 'Developer', 'Client'], class: cls = '' } = Astro.props;
 ---
 <section class={`svc-hero ${cls}`}>
   <div class="svc-hero__inner">

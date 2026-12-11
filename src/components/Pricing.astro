@@ -1,0 +1,37 @@
+---
+// Guide price ranges. Compact grid on the home page, tiers on service pages.
+import { pricing, priceNote } from '../data/pricing.js';
+
+interface Props { path: string }
+const p = pricing[Astro.props.path];
+---
+{p && (
+  <section class={`pricing px${p.compact ? ' pricing--compact' : ''}`} id="pricing" aria-labelledby="pricing-title">
+    <div class="cols10">
+      <p class="label">Pricing</p>
+      <h2 class="big-title ruled" id="pricing-title">{p.heading}</h2>
+      <p class="lead-grey">{p.intro}</p>
+      <ul class="pricing__grid">
+        {p.items.map((it, i) => (
+          <li class="reveal" style={`--d:${(i % 3) * 0.08}s`}>
+            <div class={`price${it.featured ? ' price--featured halftone' : ''}`}>
+              {it.featured && <p class="price__flag">Most popular</p>}
+              <h3 class="price__name">{it.name}</h3>
+              <p class="price__amount">{it.price}</p>
+              <p class="price__text">{it.text}</p>
+              {it.includes && (
+                <ul class="price__list">
+                  {it.includes.map((x) => <li>{x}</li>)}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div class="pricing__foot">
+        <p>{priceNote}</p>
+        <a class="btn" href="/contact">Get a fixed quote</a>
+      </div>
+    </div>
+  </section>
+)}
